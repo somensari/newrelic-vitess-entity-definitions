@@ -1,0 +1,18 @@
+---
+# Summary metrics displayed in the entity list view for Vitess Cluster.
+# These are the 2-3 most glanceable signals for at-a-glance cluster health.
+
+vtgateQueriesPerSecond:
+  goldenMetric: vtgateQueriesPerSecond
+  title: Queries/sec
+  unit: OPERATIONS_PER_SECOND
+
+vtgateQueryErrorRate:
+  goldenMetric: vtgateQueryErrorRate
+  title: Query errors/min
+  unit: REQUESTS_PER_MINUTE
+
+vtgateP99QueryLatencyMs:
+  goldenMetric: vtgateP99QueryLatencyMs
+  title: P99 latency (ms)
+  unit: MS

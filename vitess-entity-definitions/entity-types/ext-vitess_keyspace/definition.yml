@@ -1,0 +1,70 @@
+---
+domain: EXT
+type: VITESS_KEYSPACE
+
+synthesis:
+  rules:
+    # Prometheus remote-write path.
+    # Uses `prometheus_server:keyspace` as the composite identifier.
+    # `prometheus_server` is automatically attached by NR when metrics arrive
+    # via remote-write (?prometheus_server=<name> in the URL) — no relabeling needed.
+    - ruleName: ext_vitess_keyspace_remote_write
+      compositeIdentifier:
+        separator: ":"
+        attributes:
+          - prometheus_server
+          - keyspace
+      name: keyspace
+      encodeIdentifierInGUID: true
+      conditions:
+        - attribute: metricName
+          prefix: vttablet_
+        - attribute: keyspace
+          present: true
+        - attribute: instrumentation.name
+          value: "remote-write"
+        - attribute: instrumentation.provider
+          value: "prometheus"
+      tags:
+        keyspace:
+        cluster:
+        shard:
+        tablet_type:
+        job:
+        prometheus_server:
+
+    # nri-prometheus / Flex path.
+    # Uses `cluster:keyspace` as the composite identifier.
+    # `cluster` is injected via Flex `extra_attributes` (no Prometheus relabeling needed).
+    - ruleName: ext_vitess_keyspace_nri_prometheus
+      compositeIdentifier:
+        separator: ":"
+        attributes:
+          - cluster
+          - keyspace
+      name: keyspace
+      encodeIdentifierInGUID: true
+      conditions:
+        - attribute: metricName
+          prefix: vttablet_
+        - attribute: keyspace
+          present: true
+        - attribute: cluster
+          present: true
+        - attribute: integrationName
+          value: "nri-prometheus"
+      tags:
+        keyspace:
+        cluster:
+        shard:
+        tablet_type:
+        clusterName:
+        targetName:
+
+configuration:
+  entityExpirationTime: EIGHT_DAYS
+  alertable: true
+
+ownership:
+  primaryOwner:
+    teamName: "no owner"

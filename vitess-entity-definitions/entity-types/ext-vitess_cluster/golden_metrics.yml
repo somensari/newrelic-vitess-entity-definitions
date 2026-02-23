@@ -1,0 +1,65 @@
+---
+# Golden metrics for a Vitess Cluster entity.
+# Aggregated across all VTGate instances in the cluster.
+#
+# Identifier strategy:
+#   remote-write path  → entity identified by `prometheus_server`
+#   nri-prometheus path → entity identified by `cluster`
+#
+# `eventId: entity.guid` is the primary scoping key for both paths.
+# WHERE clauses use an OR to handle both cases gracefully; in practice
+# the entity GUID ensures only the right cluster's metrics are shown.
+
+vtgateQueriesPerSecond:
+  title: VTGate queries per second
+  unit: OPERATIONS_PER_SECOND
+  query:
+    select: rate(sum(vtgate_query_counts), 1 MINUTE)
+    from: Metric
+    where: "prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}'"
+    eventId: entity.guid
+
+vtgateQueryErrorRate:
+  title: VTGate query error rate (errors/min)
+  unit: REQUESTS_PER_MINUTE
+  query:
+    select: rate(sum(vtgate_query_error_counts), 1 MINUTE)
+    from: Metric
+    where: "prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}'"
+    eventId: entity.guid
+
+vtgateP99QueryLatencyMs:
+  title: VTGate P99 query latency (ms)
+  unit: MS
+  query:
+    select: histogram_percentile(99, buckets(vtgate_api_latency_bucket)) * 1000
+    from: Metric
+    where: "prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}'"
+    eventId: entity.guid
+
+vtgateTopologyWatcherErrors:
+  title: Topology watcher errors
+  unit: COUNT
+  query:
+    select: sum(vtgate_topology_watcher_errors)
+    from: Metric
+    where: "prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}'"
+    eventId: entity.guid
+
+vtgateTransactionsPerSecond:
+  title: Transactions processed per second
+  unit: OPERATIONS_PER_SECOND
+  query:
+    select: rate(sum(vtgate_transactions_processed), 1 MINUTE)
+    from: Metric
+    where: "prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}'"
+    eventId: entity.guid
+
+vtgateMemoryBytes:
+  title: VTGate resident memory (bytes)
+  unit: BYTES
+  query:
+    select: average(process_resident_memory_bytes)
+    from: Metric
+    where: "(prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}') AND job = 'vtgate'"
+    eventId: entity.guid

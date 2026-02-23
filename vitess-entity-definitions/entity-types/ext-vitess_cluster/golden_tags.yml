@@ -1,0 +1,8 @@
+---
+# Golden tags for the Vitess Cluster entity.
+# These tags are promoted as first-class attributes on the entity and shown
+# prominently in the New Relic UI.
+
+- cluster
+- job
+- prometheus_server

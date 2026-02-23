@@ -1,0 +1,64 @@
+---
+# Golden metrics for a Vitess Keyspace entity.
+# Aggregated across all tablets and shards within the keyspace.
+#
+# Identifier strategy:
+#   remote-write path  → entity identified by `prometheus_server:keyspace`
+#   nri-prometheus path → entity identified by `cluster:keyspace`
+#
+# `eventId: entity.guid` is the primary scoping key for both paths.
+# WHERE clauses use OR to handle both cases; entity GUID ensures isolation.
+
+keyspaceQueriesPerSecond:
+  title: Queries per second
+  unit: OPERATIONS_PER_SECOND
+  query:
+    select: rate(sum(vttablet_query_counts), 1 MINUTE)
+    from: Metric
+    where: "keyspace = '{{keyspace}}' AND (prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}')"
+    eventId: entity.guid
+
+keyspaceQueryErrorRate:
+  title: Query error rate (errors/min)
+  unit: REQUESTS_PER_MINUTE
+  query:
+    select: rate(sum(vttablet_query_error_counts), 1 MINUTE)
+    from: Metric
+    where: "keyspace = '{{keyspace}}' AND (prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}')"
+    eventId: entity.guid
+
+keyspaceP99QueryLatencyMs:
+  title: P99 query latency (ms)
+  unit: MS
+  query:
+    select: histogram_percentile(99, buckets(vttablet_query_times_bucket)) * 1000
+    from: Metric
+    where: "keyspace = '{{keyspace}}' AND (prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}')"
+    eventId: entity.guid
+
+keyspaceMaxReplicationLagSeconds:
+  title: Max replication lag across shards (seconds)
+  unit: SECONDS
+  query:
+    select: max(vttablet_replication_lag_seconds)
+    from: Metric
+    where: "keyspace = '{{keyspace}}' AND (prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}')"
+    eventId: entity.guid
+
+keyspaceTransactionDurationP99Ms:
+  title: P99 transaction duration (ms)
+  unit: MS
+  query:
+    select: histogram_percentile(99, buckets(vttablet_transaction_duration_seconds_bucket)) * 1000
+    from: Metric
+    where: "keyspace = '{{keyspace}}' AND (prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}')"
+    eventId: entity.guid
+
+keyspaceMysqlErrorCount:
+  title: MySQL errors
+  unit: COUNT
+  query:
+    select: sum(vttablet_mysql_error_count)
+    from: Metric
+    where: "keyspace = '{{keyspace}}' AND (prometheus_server = '{{prometheus_server}}' OR cluster = '{{cluster}}')"
+    eventId: entity.guid

@@ -1,0 +1,8 @@
+---
+# Golden tags for the Vitess VTGate entity.
+
+- instance
+- cluster
+- cell
+- job
+- prometheus_server

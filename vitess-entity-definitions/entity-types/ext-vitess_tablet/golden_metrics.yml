@@ -1,0 +1,59 @@
+---
+# Golden metrics for a Vitess Tablet entity (vttablet process).
+# A tablet wraps a single MySQL instance. The most critical metric for REPLICA
+# tablets is replication lag. For PRIMARY tablets, query throughput and error
+# rate are the key signals.
+
+tabletQueriesPerSecond:
+  title: Queries per second
+  unit: OPERATIONS_PER_SECOND
+  query:
+    select: rate(sum(vttablet_query_counts), 1 MINUTE)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+tabletQueryErrorRate:
+  title: Query error rate (errors/min)
+  unit: REQUESTS_PER_MINUTE
+  query:
+    select: rate(sum(vttablet_query_error_counts), 1 MINUTE)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+tabletP99QueryLatencyMs:
+  title: P99 query latency (ms)
+  unit: MS
+  query:
+    select: histogram_percentile(99, buckets(vttablet_query_times_bucket)) * 1000
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+tabletReplicationLagSeconds:
+  title: Replication lag (seconds)
+  unit: SECONDS
+  query:
+    select: latest(vttablet_replication_lag_seconds)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+tabletTabletState:
+  title: Tablet serving state
+  unit: COUNT
+  query:
+    select: latest(vttablet_tablet_state)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+tabletMysqlErrors:
+  title: MySQL errors
+  unit: COUNT
+  query:
+    select: sum(vttablet_mysql_error_count)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid

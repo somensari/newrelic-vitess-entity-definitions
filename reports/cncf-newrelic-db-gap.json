@@ -1,0 +1,270 @@
+{
+  "generated": "2026-02-23",
+  "scope": "CNCF Landscape - App Definition and Development > Database subcategory",
+  "total_cncf_databases": 81,
+  "counts": {
+    "covered": 12,
+    "partial": 9,
+    "missing": 60
+  },
+  "sources": {
+    "cncf_landscape": "https://raw.githubusercontent.com/cncf/landscape/master/landscape.yml",
+    "nr_entity_definitions": "https://github.com/newrelic/entity-definitions",
+    "nr_quickstarts": "https://github.com/newrelic/newrelic-quickstarts"
+  },
+  "covered": [
+    {
+      "name": "Cassandra",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-cassandranode", "ext-pixie_cassandra", "infra-awskeyspaces"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-cassandranode",
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-pixie_cassandra"
+      ],
+      "notes": "On-host OHI + Pixie auto-telemetry + AWS Keyspaces"
+    },
+    {
+      "name": "Couchbase",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-couchbasecluster", "infra-couchbasenode", "infra-couchbasebucket", "infra-couchbasequeryengine"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-couchbasecluster"
+      ],
+      "notes": "Comprehensive on-host integration"
+    },
+    {
+      "name": "Druid",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["ext-apache_druid"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-apache_druid"
+      ],
+      "notes": "Dedicated entity via OTel/Prometheus"
+    },
+    {
+      "name": "IBM Db2",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["ext-db2"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-db2"
+      ],
+      "notes": "Dedicated Db2 entity type"
+    },
+    {
+      "name": "Microsoft SQL Server",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-mssqlinstance", "ext-sap_mssql"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-mssqlinstance"
+      ],
+      "notes": "On-host OHI + SAP-context entity"
+    },
+    {
+      "name": "MongoDB",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-mongodb_instance", "infra-mongodb_database", "infra-mongodb_collection"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-mongodb_instance"
+      ],
+      "notes": "Full on-host integration"
+    },
+    {
+      "name": "MySQL",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-mysqlnode", "ext-pixie_mysql"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-mysqlnode",
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-pixie_mysql"
+      ],
+      "notes": "On-host OHI + Pixie; also covered via AWS RDS"
+    },
+    {
+      "name": "Oracle Database",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-oracledbinstance", "ext-aix_oracle", "ext-sap_oracle"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-oracledbinstance"
+      ],
+      "notes": "On-host OHI + AIX and SAP-context entities"
+    },
+    {
+      "name": "PostgreSQL",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-postgresqlinstance", "ext-pixie_postgres", "infra-azurepostgresqlserver", "infra-azurepostgresqlflexibleserver", "infra-gcpcloudsql", "infra-ocipostgresqldatabase"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-postgresqlinstance",
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-pixie_postgres"
+      ],
+      "notes": "On-host OHI + Pixie + all major cloud variants"
+    },
+    {
+      "name": "Redis",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["infra-redisinstance", "ext-redis", "ext-pixie_redis", "infra-awselasticacherediscluster", "infra-gcpredisinstance", "infra-azurerediscache"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/infra-redisinstance",
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-redis",
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-pixie_redis"
+      ],
+      "notes": "Most comprehensive coverage across all cloud providers"
+    },
+    {
+      "name": "SAP HANA",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["ext-sap_hana", "ext-sap_maxdb"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-sap_hana"
+      ],
+      "notes": "Via NR SAP integration"
+    },
+    {
+      "name": "Snowflake",
+      "cncf_maturity": "none",
+      "nr_entity_types": ["ext-snowflake"],
+      "nr_links": [
+        "https://github.com/newrelic/entity-definitions/tree/main/entity-types/ext-snowflake"
+      ],
+      "notes": "Dedicated entity via telemetry events"
+    }
+  ],
+  "partial": [
+    {
+      "name": "ClickHouse",
+      "cncf_maturity": "none",
+      "coverage_type": "quickstart",
+      "nr_resource": "https://github.com/newrelic/newrelic-quickstarts/tree/main/quickstarts/clickhouse",
+      "notes": "No entity synthesis; dashboards via Prometheus/Flex integration"
+    },
+    {
+      "name": "CockroachDB",
+      "cncf_maturity": "none",
+      "coverage_type": "quickstart",
+      "nr_resource": "https://github.com/newrelic/newrelic-quickstarts/tree/main/quickstarts/cockroach-db",
+      "notes": "No entity type; monitored via Prometheus metrics quickstart"
+    },
+    {
+      "name": "MariaDB",
+      "cncf_maturity": "none",
+      "coverage_type": "cloud_entity_and_quickstart",
+      "nr_resource": "infra-azuremariadbserver + https://github.com/newrelic/newrelic-quickstarts/tree/main/quickstarts/mariadb",
+      "notes": "Azure-managed MariaDB has dedicated entity; on-host general MariaDB only has quickstart (uses MySQL OHI)"
+    },
+    {
+      "name": "Percona Server for MySQL",
+      "cncf_maturity": "none",
+      "coverage_type": "compatible_integration",
+      "nr_resource": "infra-mysqlnode",
+      "notes": "Drop-in MySQL replacement; fully tracked as MySQL entity via MySQL OHI"
+    },
+    {
+      "name": "Qdrant",
+      "cncf_maturity": "none",
+      "coverage_type": "quickstart",
+      "nr_resource": "https://github.com/newrelic/newrelic-quickstarts/tree/main/quickstarts/qdrant",
+      "notes": "Vector DB; quickstart only, no entity synthesis definition"
+    },
+    {
+      "name": "Scylla",
+      "cncf_maturity": "none",
+      "coverage_type": "prometheus_exporter_unofficial",
+      "nr_resource": null,
+      "notes": "ScyllaDB is Cassandra-compatible; can use Prometheus scraping but no dedicated entity or quickstart"
+    },
+    {
+      "name": "TiDB",
+      "cncf_maturity": "none",
+      "coverage_type": "cloud_quickstart_only",
+      "nr_resource": "https://github.com/newrelic/newrelic-quickstarts/tree/main/quickstarts/tidbcloud",
+      "notes": "TiDBCloud quickstart only; no entity for self-hosted TiDB"
+    },
+    {
+      "name": "Valkey",
+      "cncf_maturity": "none",
+      "coverage_type": "cloud_entity_only",
+      "nr_resource": "infra-awselasticachevalkeynode, infra-awselasticachevalkeycluster",
+      "notes": "Only AWS managed Valkey entities; no on-host or general Valkey entity (Redis-compatible fork)"
+    },
+    {
+      "name": "Weaviate",
+      "cncf_maturity": "none",
+      "coverage_type": "quickstart",
+      "nr_resource": "https://github.com/newrelic/newrelic-quickstarts/tree/main/quickstarts/weaviate",
+      "notes": "Vector DB; quickstart only, no entity synthesis definition"
+    }
+  ],
+  "missing": [
+    {"name": "Apache CarbonData", "cncf_maturity": "none", "priority": "low"},
+    {"name": "Apache Hadoop", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Apache Ignite", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "ArangoDB", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "BigchainDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "CloudNativePG", "cncf_maturity": "sandbox", "priority": "high"},
+    {"name": "Crate.io (CrateDB)", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Crunchy Postgres Operator", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "XTDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "Databend", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Dgraph", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Doris (Apache Doris)", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "DragonflyDB", "cncf_maturity": "none", "priority": "high"},
+    {"name": "EDB (EnterpriseDB)", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Epsilla", "cncf_maturity": "none", "priority": "low"},
+    {"name": "FoundationDB", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "GraphScope", "cncf_maturity": "none", "priority": "low"},
+    {"name": "GreptimeDB", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Hazelcast IMDG", "cncf_maturity": "none", "priority": "high"},
+    {"name": "iguazio", "cncf_maturity": "none", "priority": "low"},
+    {"name": "Infinispan", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "InterSystems IRIS", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "KubeBlocks by ApeCloud", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "KubeDB by AppsCode", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "MogDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "NebulaGraph", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Neo4j", "cncf_maturity": "none", "priority": "high"},
+    {"name": "NuoDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "OceanBase", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "OpenEverest", "cncf_maturity": "none", "priority": "low"},
+    {"name": "openGauss", "cncf_maturity": "none", "priority": "low"},
+    {"name": "openGemini", "cncf_maturity": "sandbox", "priority": "low"},
+    {"name": "OrientDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "PanWeiDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "PolarDB", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Presto", "cncf_maturity": "none", "priority": "high"},
+    {"name": "Qubole", "cncf_maturity": "none", "priority": "low"},
+    {"name": "RethinkDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "ScalarDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "SchemaHero", "cncf_maturity": "sandbox", "priority": "low"},
+    {"name": "Seata", "cncf_maturity": "none", "priority": "low"},
+    {"name": "ShardingSphere", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "SingleStore", "cncf_maturity": "none", "priority": "high"},
+    {"name": "Software AG", "cncf_maturity": "none", "priority": "low"},
+    {"name": "SpiceDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "StarRocks", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Stolon", "cncf_maturity": "none", "priority": "low"},
+    {"name": "Supabase", "cncf_maturity": "none", "priority": "high"},
+    {"name": "Tarantool", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "TDengine", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "TiKV", "cncf_maturity": "graduated", "priority": "high"},
+    {"name": "Timescale (TimescaleDB)", "cncf_maturity": "none", "priority": "high"},
+    {"name": "Uqbar", "cncf_maturity": "none", "priority": "low"},
+    {"name": "Vald", "cncf_maturity": "none", "priority": "low"},
+    {"name": "Vertica", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Vitess", "cncf_maturity": "graduated", "priority": "high"},
+    {"name": "VoltDB", "cncf_maturity": "none", "priority": "low"},
+    {"name": "YDB", "cncf_maturity": "none", "priority": "medium"},
+    {"name": "Yellowbrick", "cncf_maturity": "none", "priority": "low"},
+    {"name": "YugabyteDB", "cncf_maturity": "none", "priority": "high"}
+  ],
+  "high_priority_missing": [
+    "Vitess (CNCF Graduated)",
+    "TiKV (CNCF Graduated)",
+    "Neo4j",
+    "Presto",
+    "Timescale (TimescaleDB)",
+    "YugabyteDB",
+    "SingleStore",
+    "Hazelcast IMDG",
+    "DragonflyDB",
+    "Supabase",
+    "CloudNativePG"
+  ]
+}

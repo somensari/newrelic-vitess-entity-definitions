@@ -1,0 +1,17 @@
+---
+# Summary metrics for the VTGate instance entity list view.
+
+vtgateInstanceQueriesPerSecond:
+  goldenMetric: vtgateInstanceQueriesPerSecond
+  title: Queries/sec
+  unit: OPERATIONS_PER_SECOND
+
+vtgateInstanceQueryErrorRate:
+  goldenMetric: vtgateInstanceQueryErrorRate
+  title: Query errors/min
+  unit: REQUESTS_PER_MINUTE
+
+vtgateInstanceP99LatencyMs:
+  goldenMetric: vtgateInstanceP99LatencyMs
+  title: P99 latency (ms)
+  unit: MS

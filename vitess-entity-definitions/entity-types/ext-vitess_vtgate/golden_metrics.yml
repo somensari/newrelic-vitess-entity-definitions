@@ -1,0 +1,58 @@
+---
+# Golden metrics for a single VTGate instance entity.
+# VTGate is the MySQL-compatible query routing layer in Vitess.
+# These metrics are scoped to a single VTGate instance (by `instance` label).
+
+vtgateInstanceQueriesPerSecond:
+  title: Queries per second
+  unit: OPERATIONS_PER_SECOND
+  query:
+    select: rate(sum(vtgate_query_counts), 1 MINUTE)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+vtgateInstanceQueryErrorRate:
+  title: Query error rate (errors/min)
+  unit: REQUESTS_PER_MINUTE
+  query:
+    select: rate(sum(vtgate_query_error_counts), 1 MINUTE)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+vtgateInstanceP99LatencyMs:
+  title: P99 API latency (ms)
+  unit: MS
+  query:
+    select: histogram_percentile(99, buckets(vtgate_api_latency_bucket)) * 1000
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+vtgateInstanceTabletCallErrors:
+  title: VTTablet call errors
+  unit: COUNT
+  query:
+    select: sum(vtgate_vttablet_call_error_count_differences)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+vtgateInstanceTransactionsPerSecond:
+  title: Transactions per second
+  unit: OPERATIONS_PER_SECOND
+  query:
+    select: rate(sum(vtgate_transactions_processed), 1 MINUTE)
+    from: Metric
+    where: "instance = '{{instance}}'"
+    eventId: entity.guid
+
+vtgateInstanceMemoryBytes:
+  title: Resident memory (bytes)
+  unit: BYTES
+  query:
+    select: latest(process_resident_memory_bytes)
+    from: Metric
+    where: "instance = '{{instance}}' AND job = 'vtgate'"
+    eventId: entity.guid

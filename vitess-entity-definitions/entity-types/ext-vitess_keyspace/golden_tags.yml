@@ -1,0 +1,7 @@
+---
+# Golden tags for the Vitess Keyspace entity.
+
+- keyspace
+- cluster
+- job
+- prometheus_server

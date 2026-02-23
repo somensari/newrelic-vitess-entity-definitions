@@ -1,0 +1,10 @@
+---
+# Golden tags for the Vitess Tablet entity.
+# These provide key context for identifying and filtering tablets.
+
+- instance
+- keyspace
+- shard
+- tablet_type
+- cluster
+- job

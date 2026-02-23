@@ -1,0 +1,55 @@
+---
+domain: EXT
+type: VITESS_CLUSTER
+
+synthesis:
+  rules:
+    # Prometheus remote-write path.
+    # Uses `prometheus_server` as the cluster identifier — automatically attached
+    # by New Relic when metrics arrive via remote-write
+    # (?prometheus_server=<name> in the URL). No relabeling required.
+    - ruleName: ext_vitess_cluster_remote_write
+      identifier: prometheus_server
+      name: prometheus_server
+      encodeIdentifierInGUID: true
+      conditions:
+        - attribute: metricName
+          prefix: vtgate_
+        - attribute: instrumentation.name
+          value: "remote-write"
+        - attribute: instrumentation.provider
+          value: "prometheus"
+      tags:
+        prometheus_server:
+        cluster:
+        job:
+        instance:
+        cell:
+
+    # nri-prometheus / Flex path.
+    # Uses `cluster` as the identifier — injected via Flex `extra_attributes`.
+    # No Prometheus relabeling needed; set cluster name in the Flex config.
+    - ruleName: ext_vitess_cluster_nri_prometheus
+      identifier: cluster
+      name: cluster
+      encodeIdentifierInGUID: true
+      conditions:
+        - attribute: metricName
+          prefix: vtgate_
+        - attribute: cluster
+          present: true
+        - attribute: integrationName
+          value: "nri-prometheus"
+      tags:
+        cluster:
+        targetName:
+        clusterName:
+        cell:
+
+configuration:
+  entityExpirationTime: EIGHT_DAYS
+  alertable: true
+
+ownership:
+  primaryOwner:
+    teamName: "no owner"

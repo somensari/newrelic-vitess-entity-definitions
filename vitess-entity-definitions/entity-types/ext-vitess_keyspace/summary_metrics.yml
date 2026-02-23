@@ -1,0 +1,17 @@
+---
+# Summary metrics displayed in the entity list view for a Vitess Keyspace.
+
+keyspaceQueriesPerSecond:
+  goldenMetric: keyspaceQueriesPerSecond
+  title: Queries/sec
+  unit: OPERATIONS_PER_SECOND
+
+keyspaceMaxReplicationLagSeconds:
+  goldenMetric: keyspaceMaxReplicationLagSeconds
+  title: Max replication lag (s)
+  unit: SECONDS
+
+keyspaceQueryErrorRate:
+  goldenMetric: keyspaceQueryErrorRate
+  title: Query errors/min
+  unit: REQUESTS_PER_MINUTE

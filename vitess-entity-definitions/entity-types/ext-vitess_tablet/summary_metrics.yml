@@ -1,0 +1,18 @@
+---
+# Summary metrics for the Vitess Tablet entity list view.
+# Replication lag is the most critical at-a-glance metric for replica tablets.
+
+tabletQueriesPerSecond:
+  goldenMetric: tabletQueriesPerSecond
+  title: Queries/sec
+  unit: OPERATIONS_PER_SECOND
+
+tabletReplicationLagSeconds:
+  goldenMetric: tabletReplicationLagSeconds
+  title: Replication lag (s)
+  unit: SECONDS
+
+tabletQueryErrorRate:
+  goldenMetric: tabletQueryErrorRate
+  title: Query errors/min
+  unit: REQUESTS_PER_MINUTE
